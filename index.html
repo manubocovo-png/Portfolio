@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuela Bocovo — Amélioration Continue & Performance Industrielle</title>
+<meta name="description" content="Portfolio de Manuela Bocovo, étudiante en Master Amélioration de la Performance Industrielle, à la recherche d'une alternance dès septembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14212C;
+    --blueprint:#28455F;
+    --steel:#6E8194;
+    --steel-light:#B9C4CD;
+    --amber:#E2963B;
+    --amber-dark:#C97A22;
+    --paper:#EBEEEF;
+    --card:#FFFFFF;
+    --ink:#1D2933;
+    --ink-soft:#4B5A66;
+    --line:#D3DADE;
+    --radius:4px;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- utility ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--amber-dark);
+  }
+  h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em;}
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;}
+  .section-head p{color:var(--ink-soft);margin-top:10px;font-size:15.5px;}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,33,44,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:0 28px;
+    height:64px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);color:#fff;font-size:14px;letter-spacing:.06em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-mark .dot{width:8px;height:8px;background:var(--amber);border-radius:1px;transform:rotate(45deg);}
+  nav.links{display:flex;gap:28px;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;}
+  nav.links a{color:var(--steel-light);text-decoration:none;text-transform:uppercase;transition:color .15s;}
+  nav.links a:hover{color:#fff;}
+  .nav-cta{
+    font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--navy);background:var(--amber);padding:8px 14px;border-radius:2px;text-decoration:none;
+  }
+  .burger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(20,33,44,1) 0%, rgba(20,33,44,1) 78%, var(--paper) 100%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 42px);
+    color:#fff;
+    padding:76px 0 120px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:end;
+  }
+  .hero-tag{
+    font-family:var(--mono);font-size:12px;color:var(--amber);text-transform:uppercase;
+    letter-spacing:.14em;margin-bottom:18px;display:inline-block;
+    border:1px solid rgba(226,150,59,.4);padding:5px 10px;border-radius:2px;
+  }
+  .hero h1{
+    font-size:clamp(36px,5.4vw,58px);
+    font-weight:700;color:#fff;line-height:1.04;
+  }
+  .hero h1 span{color:var(--steel-light);font-weight:400;}
+  .hero-role{
+    margin-top:20px;font-family:var(--mono);font-size:15px;color:var(--steel-light);
+    max-width:480px;
+  }
+  .hero-desc{margin-top:22px;color:#C9D2D8;max-width:520px;font-size:15.5px;}
+  .hero-actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.05em;
+    padding:12px 20px;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--amber);color:var(--navy);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;}
+
+  .hero-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    font-family:var(--mono);
+  }
+  .hero-card .hc-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:14px;}
+  .hc-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#D6DEE3;}
+  .hc-row:first-of-type{border-top:none;}
+  .hc-row b{color:#fff;font-weight:500;text-align:right;}
+
+  /* ---------- stats strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;background:var(--line);
+    margin-top:-64px;position:relative;z-index:2;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .stat{background:var(--card);padding:22px 20px;}
+  .stat .num{font-family:var(--display);font-size:28px;font-weight:700;color:var(--blueprint);}
+  .stat .lab{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--ink-soft);font-size:15.5px;margin:0 0 14px;}
+  .soft-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .soft-list li{
+    font-family:var(--mono);font-size:13.5px;color:var(--ink);
+    display:flex;gap:12px;align-items:baseline;
+    border-bottom:1px solid var(--line);padding-bottom:10px;
+  }
+  .soft-list li::before{content:"◆";color:var(--amber-dark);font-size:9px;}
+  .rythme-box{
+    margin-top:22px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 22px;
+    font-family:var(--mono);font-size:13px;
+  }
+  .rythme-box .rb-title{color:var(--amber);text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:10px;}
+  .rythme-cycle{display:flex;gap:0;margin-top:12px;border-radius:2px;overflow:hidden;height:10px;}
+  .rythme-cycle span{flex:1;}
+  .rythme-cycle .a{background:var(--amber);}
+  .rythme-cycle .b{background:var(--steel);}
+  .rythme-legend{display:flex;justify-content:space-between;margin-top:8px;color:#B9C4CD;font-size:11.5px;}
+
+  /* ---------- VSM experience flow ---------- */
+  .vsm-wrap{overflow-x:auto;padding-bottom:14px;}
+  .vsm{display:flex;align-items:stretch;gap:0;min-width:920px;}
+  .vsm-node{display:flex;align-items:center;}
+  .vsm-box{
+    width:230px;background:var(--card);border:1px solid var(--blueprint);border-radius:2px;
+    padding:16px 16px 14px;position:relative;
+  }
+  .vsm-box .vb-date{font-family:var(--mono);font-size:10.5px;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.06em;}
+  .vsm-box h3{font-size:16px;font-weight:600;margin:6px 0 2px;color:var(--navy);}
+  .vsm-box .vb-loc{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .vsm-box ul{margin:0;padding-left:16px;font-size:12.8px;color:var(--ink-soft);}
+  .vsm-box ul li{margin-bottom:5px;}
+  .vsm-data{
+    margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;
+    font-family:var(--mono);font-size:11px;color:var(--blueprint);background:#EFF3F5;
+    margin-left:-16px;margin-right:-16px;margin-bottom:-14px;padding:10px 16px 12px;
+    border-radius:0 0 2px 2px;
+  }
+  .vsm-data div{display:flex;justify-content:space-between;padding:2px 0;}
+  .vsm-arrow{
+    width:46px;display:flex;align-items:center;justify-content:center;flex:0 0 46px;
+    position:relative;
+  }
+  .vsm-arrow::after{
+    content:"";width:100%;height:2px;background:var(--steel);position:relative;
+  }
+  .vsm-arrow::before{
+    content:"";position:absolute;right:2px;width:0;height:0;
+    border-top:5px solid transparent;border-bottom:5px solid transparent;
+    border-left:8px solid var(--steel);
+  }
+  .vsm-side{
+    background:var(--paper);border:1px dashed var(--steel);border-radius:2px;
+    width:230px;padding:14px 16px;align-self:flex-start;margin-top:6px;
+  }
+  .vsm-side .vb-date{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-transform:uppercase;}
+  .vsm-side h3{font-size:14.5px;font-weight:600;margin:4px 0;color:var(--ink);}
+  .vsm-side p{font-size:12.5px;color:var(--ink-soft);margin:0;}
+
+  /* ---------- education timeline ---------- */
+  .edu-list{border-left:2px solid var(--line);margin-left:8px;}
+  .edu-item{position:relative;padding:0 0 30px 28px;}
+  .edu-item:last-child{padding-bottom:0;}
+  .edu-item::before{
+    content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;
+    background:var(--card);border:2px solid var(--amber-dark);border-radius:1px;transform:rotate(45deg);
+  }
+  .edu-item .ed-date{font-family:var(--mono);font-size:11.5px;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.05em;}
+  .edu-item h3{font-size:17px;font-weight:600;margin:4px 0 2px;}
+  .edu-item .ed-school{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);}
+  .edu-item .ed-mention{display:inline-block;margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--blueprint);background:#DCE6EC;padding:3px 8px;border-radius:2px;}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .skill-card .sk-icon{
+    width:34px;height:34px;border-radius:2px;background:var(--navy);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;margin-bottom:16px;
+  }
+  .skill-card h3{font-size:16px;font-weight:600;margin-bottom:10px;}
+  .skill-card p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+
+  /* ---------- certs + langues ---------- */
+  .split-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
+  .cert-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .cert-item:first-child{padding-top:0;}
+  .cert-item h4{font-size:14.5px;font-weight:600;margin:0;}
+  .cert-item span{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+  .lang-item{margin-bottom:20px;}
+  .lang-item .li-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;margin-bottom:6px;}
+  .lang-bar{height:8px;background:var(--line);border-radius:2px;overflow:hidden;}
+  .lang-bar span{display:block;height:100%;background:var(--amber);}
+  .interests{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;}
+  .interests span{
+    font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;color:var(--ink-soft);
+  }
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--navy);color:#fff;border-radius:6px;padding:56px 48px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  .contact h2{color:#fff;font-size:clamp(24px,3vw,32px);}
+  .contact p{color:#C9D2D8;margin-top:12px;font-size:15px;max-width:420px;}
+  .contact-list{display:grid;gap:14px;}
+  .contact-row{
+    display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13.5px;
+    border:1px solid rgba(255,255,255,.16);padding:12px 16px;border-radius:3px;text-decoration:none;color:#fff;
+    transition:border-color .15s, background .15s;
+  }
+  .contact-row:hover{border-color:var(--amber);background:rgba(255,255,255,.04);}
+  .contact-row b{color:var(--amber);font-weight:500;}
+
+  footer{padding:32px 0 40px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+  footer b{color:var(--ink);}
+
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);margin-top:24px;}
+    .about-grid, .split-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;padding:36px 24px;}
+    section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> M. BOCOVO — API</div>
+    <nav class="links">
+      <a href="#about">Profil</a>
+      <a href="#experience">Expériences</a>
+      <a href="#formation">Formation</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:manubocovo@gmail.com">Me contacter</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">Disponible dès septembre 2026</span>
+        <h1>Manuela Bocovo<br><span>Amélioration Continue &amp; Performance Industrielle</span></h1>
+        <div class="hero-role">RECHERCHE — Alternance en amélioration continue &amp; performance industrielle</div>
+        <p class="hero-desc">Étudiante en première année de Master Amélioration de la Performance Industrielle à l'IAE Savoie Mont Blanc. Expérience solide en cartographie et optimisation de processus (VSM), acquise chez Ugitech, Royal Air Maroc et Yazaki Morocco, en France comme au Maroc.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experience">Voir mes expériences</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/manuela-bocovo-0b8029208" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-title">Fiche mission</div>
+        <div class="hc-row"><span>Rythme</span><b>1 sem. entreprise / 1 sem. cours</b></div>
+        <div class="hc-row"><span>Localisation</span><b>Annecy, France</b></div>
+        <div class="hc-row"><span>Domaine</span><b>Lean, VSM, Supply Chain</b></div>
+        <div class="hc-row"><span>Langues</span><b>FR / EN</b></div>
+        <div class="hc-row"><span>Contact</span><b>+33 7 51 16 21 25</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num">30%</div><div class="lab">Capacité de traitement visée — Ugitech</div></div>
+      <div class="stat"><div class="num">30%</div><div class="lab">Productivité contrôle qualité visée</div></div>
+      <div class="stat"><div class="num">4</div><div class="lab">Expériences en amélioration &amp; supply chain</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">Pays d'expérience — France &amp; Maroc</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">Profil</div>
+        <h2 style="font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:18px;">Rigoureuse, analytique, orientée terrain</h2>
+        <p>Étudiante en première année de master amélioration de la performance industrielle à l'IAE, j'ai acquis une expérience solide en analyse et optimisation de processus notamment chez Ugitech, ainsi qu'en logistique et achats.</p>
+        <p>Rigoureuse et analytique, je recherche une alternance dès septembre 2026 pour participer à des projets d'amélioration continue et de performance industrielle.</p>
+        <div class="rythme-box">
+          <div class="rb-title">Rythme d'alternance — dès septembre 2026</div>
+          <div class="rythme-cycle"><span class="a"></span><span class="b"></span></div>
+          <div class="rythme-legend"><span>1 semaine entreprise</span><span>1 semaine cours</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Soft skills</div>
+        <ul class="soft-list">
+          <li>Management du changement</li>
+          <li>Esprit d'analyse et de synthèse</li>
+          <li>Forte capacité d'adaptation</li>
+          <li>Aisance relationnelle transversale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Cartographie de parcours</div>
+      <h2>Mes expériences, façon Value Stream Map</h2>
+      <p>Chaque étape de mon parcours cartographiée comme un processus : contexte, actions clés et objectifs de performance associés — la méthode que j'applique au quotidien.</p>
+    </div>
+
+    <div class="vsm-wrap">
+      <div class="vsm">
+
+        <div class="vsm-node">
+          <div class="vsm-box">
+            <div class="vb-date">Depuis avril 2026</div>
+            <h3>Stagiaire Amélioration Continue</h3>
+            <div class="vb-loc">Ugitech (Swiss Steel Group) — Projet Piton, Ugine</div>
+            <ul>
+              <li>Cartographie complète des processus (vente, consultation, commande, revue de contrat, qualité)</li>
+              <li>Identification des goulots d'étranglement via SWOT &amp; VSM</li>
+              <li>Conception du processus cible optimisé</li>
+            </ul>
+            <div class="vsm-data">
+              <div><span>Délai réponse</span><b>≤ 5 jours</b></div>
+              <div><span>Capacité traitement</span><b>+30%</b></div>
+              <div><span>Productivité qualité</span><b>+30%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vsm-arrow"></div>
+
+        <div class="vsm-node">
+          <div class="vsm-box">
+            <div class="vb-date">Avril — Juillet 2024</div>
+            <h3>Stagiaire PFE — Assistante Achats</h3>
+            <div class="vb-loc">Royal Air Maroc, Casablanca</div>
+            <ul>
+              <li>Cartographie et audit du processus achats d'équipements révisables</li>
+              <li>Dashboard de suivi de la performance</li>
+              <li>Base de données centralisée des codes douaniers (HS codes)</li>
+            </ul>
+            <div class="vsm-data">
+              <div><span>Délais approvisionnement</span><b>Réduits</b></div>
+              <div><span>Litiges</span><b>Réduits</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vsm-arrow"></div>
+
+        <div class="vsm-node">
+          <div class="vsm-box">
+            <div class="vb-date">Mai — Juin 2022</div>
+            <h3>Stagiaire Logistique Industrielle</h3>
+            <div class="vb-loc">Groupe Yazaki Morocco, Meknès</div>
+            <ul>
+              <li>Modélisation des flux physiques et d'informations (VSM) des lignes de production</li>
+              <li>Étude comparative de flux — impact d'un HUB logistique</li>
+              <li>Propositions d'amélioration de la performance logistique</li>
+            </ul>
+            <div class="vsm-data">
+              <div><span>Encours</span><b>Analyse de réduction</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vsm-arrow"></div>
+
+        <div class="vsm-side">
+          <div class="vb-date">Depuis février 2026 — en parallèle</div>
+          <h3>Employée polyvalente — KFC, Annecy</h3>
+          <p>Service client, gestion du rush en caisse, respect strict des règles d'hygiène et de sécurité.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Parcours académique</div>
+      <h2>Formation</h2>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="ed-date">Depuis septembre 2025</div>
+        <h3>Master 1 — Amélioration de la Performance Industrielle (API)</h3>
+        <div class="ed-school">IAE Savoie Mont Blanc — Annecy, France</div>
+      </div>
+      <div class="edu-item">
+        <div class="ed-date">2022 — 2024</div>
+        <h3>Master (Bac+5) — Supply Chain Management</h3>
+        <div class="ed-school">Université Privée de Fès — Fès, Maroc</div>
+        <span class="ed-mention">Mention Très Bien</span>
+      </div>
+      <div class="edu-item">
+        <div class="ed-date">2021 — 2022</div>
+        <h3>Licence Professionnelle — Logistique et Transport</h3>
+        <div class="ed-school">Université Privée de Fès — Fès, Maroc</div>
+        <span class="ed-mention">Mention Très Bien</span>
+      </div>
+      <div class="edu-item">
+        <div class="ed-date">2019 — 2021</div>
+        <h3>Technicien Spécialisé — Responsable d'Exploitation Logistique</h3>
+        <div class="ed-school">ISMTRL — Taourirt, Maroc</div>
+        <span class="ed-mention">Mention Très Bien</span>
+      </div>
+      <div class="edu-item">
+        <div class="ed-date">2019</div>
+        <h3>Baccalauréat D</h3>
+        <div class="ed-school">CSJM le Faucon — Abomey-Calavi, Bénin</div>
+        <span class="ed-mention">Mention Assez Bien</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Boîte à outils</div>
+      <h2>Compétences techniques</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-icon">01</div>
+        <h3>Performance Industrielle &amp; Lean</h3>
+        <p>Cartographie des processus (VSM, VSD), analyse de la Valeur Ajoutée (VA/NVA), résolution de problèmes (PDCA, Ishikawa, 5 Pourquoi), conception de KPI et tableaux de bord.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">02</div>
+        <h3>Production &amp; Supply Chain</h3>
+        <p>Planification de la production (MRP, PLA), ordonnancement, gestion des stocks, sélection et stratégie fournisseurs, optimisation des ressources.</p>
+      </div>
+      <div class="skill-card">
+        <div class="sk-icon">03</div>
+        <h3>Systèmes d'Information &amp; Data</h3>
+        <p>Excel avancé, Microsoft Power BI (dashboards décisionnels), initiation aux outils d'automatisation (IA/Copilot, Power Automate).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifs">
+  <div class="wrap">
+    <div class="split-grid">
+      <div>
+        <div class="eyebrow">Certifications</div>
+        <h2 style="font-size:24px;font-weight:600;margin-bottom:18px;">Certificats</h2>
+        <div class="cert-item">
+          <h4>Supply Chain Logistics</h4>
+          <span>Rutgers University — Coursera</span>
+        </div>
+        <div class="cert-item">
+          <h4>Power BI</h4>
+          <span>LinkedIn Learning</span>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Langues</div>
+        <h2 style="font-size:24px;font-weight:600;margin-bottom:18px;">Langues &amp; centres d'intérêt</h2>
+        <div class="lang-item">
+          <div class="li-top"><span>Français</span><span>Excellent</span></div>
+          <div class="lang-bar"><span style="width:95%;"></span></div>
+        </div>
+        <div class="lang-item">
+          <div class="li-top"><span>Anglais</span><span>Intermédiaire</span></div>
+          <div class="lang-bar"><span style="width:55%;"></span></div>
+        </div>
+        <div class="interests">
+          <span>Randonnée</span>
+          <span>Lecture</span>
+          <span>Musique</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="eyebrow" style="color:var(--amber);">
+          <span></span> Prochaine étape
+        </div>
+        <h2>Discutons de votre projet d'alternance</h2>
+        <p>Disponible pour un rythme de 1 semaine en entreprise / 1 semaine en cours dès septembre 2026. Basée à Annecy, ouverte à la mobilité.</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-row" href="mailto:manubocovo@gmail.com"><b>Email</b> manubocovo@gmail.com</a>
+        <a class="contact-row" href="tel:+33751162125"><b>Téléphone</b> +33 7 51 16 21 25</a>
+        <a class="contact-row" href="https://linkedin.com/in/manuela-bocovo-0b8029208" target="_blank" rel="noopener"><b>LinkedIn</b> manuela-bocovo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Manuela Bocovo</b> — Portfolio Amélioration Continue &amp; Performance Industrielle · Annecy, France
+</footer>
+
+</body>
+</html>
